@@ -24,12 +24,24 @@ NetWave explores a more visual and exploratory approach to network traffic analy
 
 The following features are part of the current project concept and may evolve during development.
 
-- Live network traffic capture.
+- Live network traffic capture and `.pcap` file playback.
 - Visual representation of network devices and their communication.
 - Animated packet flows between network endpoints.
 - Interactive packet inspection and header information.
-- Filtering and exploring communication between selected IP addresses.
+- Filtering and exploring communication between selected IP addresses and protocols.
 - Timeline-based exploration of captured network activity.
+
+## Technology Stack
+
+The architecture separates low-level packet capture and parsing from an interactive web-based visualization layer, connected via a real-time WebSocket stream.
+
+| Layer                     | Technology                                                                                    | Purpose                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Backend & Capture**     | **Python** + **FastAPI** + **Scapy** (optionally **dpkt** / **PyShark** for `.pcap` analysis) | Live interface capture (`libpcap`/`Npcap`), protocol parsing, flow aggregation, and WebSocket API. |
+| **Real-time Transport**   | **WebSockets** + JSON                                                                         | Streaming packet metadata, host graphs, and timeline updates to the client.                        |
+| **Frontend**              | **React** + **TypeScript** + **Vite**                                                         | Responsive UI, state management, and interactive packet inspector panels.                          |
+| **Visualization**         | **D3.js** / **HTML5 Canvas**                                                                  | Interactive network topology graph, animated packet flows, and timeline scrubber.                  |
+| **Development & Testing** | **pytest**, **Wireshark** (`.pcap` datasets)                                                  | Reproducible replay of traffic captures and parser validation.                                     |
 
 ## Research and Inspiration
 
@@ -44,23 +56,20 @@ These tools provide different approaches to examining network activity and serve
 
 ## Development Status
 
-\<details> \<summary>Current progress\</summary>
+<details>
+<summary>Current progress</summary>
 
 - [x] Project concept and initial scope
 - [x] Initial research into existing network visualization tools
-- [ ] System architecture and technology selection
+- [x] System architecture and technology selection
 - [ ] Network traffic capture implementation
-- [ ] Packet processing
+- [ ] Packet processing and WebSocket streaming
 - [ ] Interactive visualization
 - [ ] Testing and evaluation
 
-\</details>
+</details>
 
-NetWave is currently in the research and design phase. Features described above represent planned functionality and are not necessarily implemented yet.
-
-## Technology Stack
-
-The technology stack is currently under evaluation and will be documented as implementation progresses.
+NetWave is currently transitioning from the design phase to implementation. Features described above represent planned functionality and may change during development.
 
 ## Project Information
 
@@ -75,4 +84,4 @@ The technology stack is currently under evaluation and will be documented as imp
 
 ---
 
-*NetWave aims to make network traffic not only observable, but understandable.*
+_NetWave aims to make network traffic not only observable, but understandable._
